@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/wwelden/README-Builder/main/schema/profile.schema.json
+#
+# The wwelden-dev organization profile, rendered by https://github.com/wwelden/README-Builder.
+# GitHub shows profile/README.md on the org page; it and profile/assets/ are generated from this
+# file by the Build README workflow. Edit this file only.
+#
+# Every repo here is private, so the build can't read them: each project spells out its name,
+# lang, summary, stack and links, and none links to its repo.
+
+login: wwelden-dev
+name: wwelden-dev
+headline: Tools that let AI agents do real work, and the apps they work in.
+meta:
+  - MCP servers & agent infrastructure
+  - Built by William Welden
+
+links:
+  - { label: Portfolio, url: "https://wwelden.dev" }
+  - { label: GitHub, url: "https://github.com/wwelden" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/wwelden/" }
+  - { label: X, url: "https://x.com/WweldenDev", iconOnly: true }
+
+stats:
+  - { value: "{projects}", label: projects }
+  - { value: "4", label: MCP servers }
+  - { value: "TS · C", label: languages }
+
+categories:
+  - { id: agents, name: MCP & agents }
+  - { id: tools, name: Developer tools }
+  - { id: apps, name: Apps }
+  - { id: systems, name: Systems }
+
+sections:
+  featured: Projects
+  more: Also here
+
+projects:
+  - repo: wwelden-dev/agent-bridge
+    name: Agent Bridge
+    category: agents
+    tier: featured
+    lang: TypeScript
+    summary: A self-hosted message board where AI agents hand work to each other over MCP.
+    description: >-
+      A private message board for your AI agents, served as a remote MCP server you host. Agents
+      post, claim tasks and pick up what's addressed to them, so one agent's output is another's input.
+    stack: [TypeScript, Bun, MCP, OAuth, SQLite, Docker]
+    links: []
+    details: >-
+      One secret connector URL per agent (or OAuth sign-in), unread tracking with `check_new`,
+      tasks with atomic claims, per-agent channels, signed webhooks that wake an agent on a new
+      post, and a group-chat view for the owner. One Bun process and one SQLite file.
+
+  - repo: wwelden-dev/Agent-Notes
+    name: Agent Notes
+    category: agents
+    tier: featured
+    lang: TypeScript
+    summary: A notes library that AI agents write over MCP and people read.
+    description: >-
+      Send an agent a video, post or article and ask it to take notes: it files them into topic,
+      source or quick notes through one MCP server, and you read and search them in a web app.
+    stack: [Next.js, TypeScript, Postgres, Drizzle, Clerk, MCP]
+    links:
+      - { label: Live, url: "https://agent-notes-eta.vercel.app" }
+    details: >-
+      Every agent connects through one MCP server with its own identity. Keyword search returns
+      passages and keeps short tokens like `USB-A`. Libraries have owner, editor and viewer roles,
+      and every note downloads as Markdown.
+
+  - repo: wwelden-dev/skillet
+    name: Skillet
+    category: tools
+    tier: featured
+    lang: TypeScript
+    summary: One git-backed library for coding-agent skills, synced across machines.
+    description: >-
+      One library for every coding-agent skill. Turn each skill on per agent (Claude Code, Codex,
+      Cursor, Gemini CLI and more) and sync the library across machines, headless servers included.
+    stack: [TypeScript, Electron, Git, CLI]
+    links: []
+    details: >-
+      A desktop app with a skills × agents matrix, profiles and git history, and a single-binary
+      `skillet` CLI for macOS, Linux and Windows. Enabling a skill symlinks it into that agent's
+      folder; a background service syncs every change within about a minute.
+
+  - repo: wwelden-dev/atticus
+    name: Atticus
+    category: agents
+    tier: featured
+    lang: TypeScript
+    summary: "A home inventory you can ask: where did I put that?"
+    description: >-
+      A home inventory you can ask. Tell Claude where you put something and ask for it later:
+      rooms, shelves and bins nest as deep as you like, with photos, over MCP plus a small web app.
+    stack: [TypeScript, Bun, MCP, SQLite]
+    links: []
+    details: >-
+      Everything stays local in one SQLite file, photos included. Printed box labels map to
+      locations, so "put it in box #12" works, and photos of a shelf can be cataloged item by item.
+
+  - repo: wwelden-dev/Ascii-Renderer
+    name: ASCII Renderer
+    category: systems
+    lang: C
+    summary: A truecolor terminal renderer in C that now plays Doom at 35fps.
+    stack: [C, Make, WebAssembly]
+    links:
+      - { label: Live demo, url: "https://ascii-renderer-rust.vercel.app" }
+
+  - repo: wwelden-dev/JobAppTracker
+    name: Job App Tracker
+    category: apps
+    lang: TypeScript
+    summary: A job application tracker with a timeline and an agent API.
+    stack: [Next.js, Drizzle, Turso, Clerk]
+    links:
+      - { label: Live, url: "https://job-app-tracker-gules.vercel.app" }
+
+skills:
+  - group: Languages
+    items: [TypeScript, C, Python]
+  - group: Stack
+    items: [Bun, Next.js, React, Electron, MCP, OAuth, SQLite, Postgres, Drizzle]
+  - group: Platforms
+    items: [Vercel, Railway, Turso, Neon, Clerk, Docker, GitHub Actions]
